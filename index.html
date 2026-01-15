@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Petar</title>
+</head>
+
+<body>
+
+<nav class="mnav">
+  <a href="/index.html" class="mnav__logo">Petar.</a>
+
+  <button
+  class="mnav__btn"
+  id="mnavBtn"
+  type="button"
+  aria-label="Open menu"
+  aria-expanded="false"
+  aria-controls="mnavPanel"
+>
+  ☰
+</button>
+
+  <div class="mnav__panel" id="mnavPanel">
+    <a href="/about">About</a>
+    <a href="/blog">Blog</a>
+    <a href="/partnerships">Partnerships</a>
+    <a href="/contacts">Contacts</a>
+    <a class="mnav__cta" href="/inquiry">Inquiry</a>
+  </div>
+</nav>
+
+
+
+<section class="hero">
+  <div class="hero-content">
+
+    <div class="hero__text">
+<h1>
+Clean, Responsive Frontend Interfaces
+</h1>
+
+<p>
+I build modern landing pages with clean HTML, CSS and a strong focus on responsive design, usability and real-world frontend fundamentals.
+</p>
+
+<div class="hero__actions">
+<a class="btn-primary" href="/inquiry">Get Started</a>
+<a class="btn-ghost" href="/about">Learn More</a>
+</div>
+</div>
+
+
+<img class="hero__image" 
+src="https://wallpapers.com/images/featured/iphone-dark-w49769dywehudag6.jpg" 
+alt="img"
+decoding="async"
+>
+</div>
+
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">What you get</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Fast Setup</h3>
+        <p>Clean Layout, responsive, ready for real content.</p>
+      </article>
+
+      <article class="card">
+        <h3>Modern Design</h3>
+        <p>Dark premium background + smooth spacing.</p>
+      </article>
+      
+      <article class="card">
+        <h3>Mobile Ready</h3>
+        <p>Looks good on small screens without breaking.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="inquiry" id="inquiry">
+  <div class="container" id="backgroundcont">
+    <h2 class="section-title">Inquiry</h2>
+    <p class="muted">Send a quick message and we’ll get back to you.</p>
+
+    <form class="form">
+      <div class="form-row">
+        <input class="input2" type="text" placeholder="Name">
+        <input class="input2" type="email" placeholder="Email">
+     </div>
+    
+
+      <textarea class="input" rows="5" placeholder="Message"></textarea>
+      
+      <div class="form-actions">
+      <button class="btn-primary" id="btn-send" type="submit">Send</button>
+    </div>
+
+      <p class="muted" id="mutedid">We usually respond within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container2">
+    <p>© 2026 Petar. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("mnavBtn");
+    const panel = document.getElementById("mnavPanel");
+
+    if (!btn || !panel) return;
+
+    const setOpen = (open) => {
+      panel.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    };
+
+    btn.addEventListener("click", () => {
+      setOpen(!panel.classList.contains("is-open"));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!panel.classList.contains("is-open")) return;
+      const t = e.target;
+      const inside = panel.contains(t) || btn.contains(t);
+      if (!inside) setOpen(false);
+    });
+  })
+
+  const nav = document.querySelector(".mnav");
+
+const onScroll = () => {
+  const scrolled = window.scrollY > 10;
+  nav?.classList.toggle("is-scrolled", scrolled);
+};
+
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+</script>
+
+</body>
+
+
+</html>
