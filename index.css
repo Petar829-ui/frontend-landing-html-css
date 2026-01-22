@@ -145,7 +145,7 @@ body {
 }
 
 
-a, .btn-primary, .btn-ghost, .card {
+a, .btn-primary, .btn-ghost, .card, .fact-card {
   transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
@@ -529,4 +529,108 @@ button:focus-visible,
   outline: 2px solid rgba(255,255,255,0.4);
   outline-offset: 3px;
 }
+
+/*About*/
+
+.page {
+  position: relative;
+  min-height: calc(95dvh - var(--nav-h));
+  color: white;
+  overflow: hidden;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 80px 16px;
+  gap: 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page-hero {
+  position: relative;
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+.page-hero:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  bottom: 0;
+  height: 100px;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    transparent 50%
+  );
+
+  
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page_text {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .page_text {
+    font-size: 1rem;
+  }
+}
+
+.page_text h1, h2{
+  margin-bottom: 4rem;
+}
+
+.facts { margin-top: 84px; padding: 1px 16px 70px; }
+.facts-grid{
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.fact-card{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  font-size: 18px;
+  padding: 14px;
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+.fact-card:hover{
+  transform: translateY(-6px);
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+ }
+}
+.fact-card h3{ margin: 0 0 10px 0; font-size: larger; }
+.fact-card p{ margin: 0; line-height: 1.5; opacity: 0.85;  }
+
+@media (max-width: 900px){
+  .facts-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px){
+  .facts-grid{ grid-template-columns: 1fr; }
+}
+
 
