@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Services</title>
+</head>
+<body>
+    
+    <nav class="mnav">
+  <a href="/index.html" class="mnav__logo">Petar.</a>
+
+  <button
+  class="mnav__btn"
+  id="mnavBtn"
+  type="button"
+  aria-label="Open menu"
+  aria-expanded="false"
+  aria-controls="mnavPanel"
+>
+  ☰
+</button>
+
+  <div class="mnav__panel" id="mnavPanel">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/services.html">Services</a>
+    <a href="/contact.html">Contacts</a>
+    <a class="mnav__cta" href="/inquiry.html">Inquiry</a>
+  </div>
+</nav>
+
+<main class="pageSer">
+<section class="pageSer-hero">
+  <div class="pageSer-grid">
+
+    <div class="pageSer_text">
+<h1>Services</h1>
+<p>
+    I build clean, responsive websites that work smoothly across desktop, tablet, and mobile devices.
+Focus on layout consistency, spacing, and usability.
+</p>
+</div>
+</div>
+ </section>
+
+<section class="factsSer">
+  <div class="factsSer-grid">
+    <div class="factSer-card">
+      <h3>Landing Pages</h3>
+      <p>I create focused landing pages designed to present services clearly and guide users toward action.
+Optimized for clarity, performance, and modern UI standards.</p>
+    </div>
+    <div class="factSer-card">
+      <h3>Frontend Implementation</h3>
+      <p>I turn designs into functional, well-structured HTML and CSS.
+Attention to detail in typography, spacing, and component behavior.</p>
+    </div>
+    <div class="factSer-card">
+      <h3>Website Improvements & Fixes</h3>
+      <p>I help improve existing websites by fixing layout issues, improving responsiveness, and polishing UI details.
+Ideal for small updates, refinements, or cleanup work.</p>
+    </div>
+    <div class="factSer-card">
+      <h3>Ongoing Support</h3>
+      <p>Basic frontend support for content updates, layout adjustments, and small UI enhancements.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container2">
+    <p>© 2026 Petar. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("mnavBtn");
+    const panel = document.getElementById("mnavPanel");
+
+    if (!btn || !panel) return;
+
+    const setOpen = (open) => {
+      panel.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    };
+
+    btn.addEventListener("click", () => {
+      setOpen(!panel.classList.contains("is-open"));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!panel.classList.contains("is-open")) return;
+      const t = e.target;
+      const inside = panel.contains(t) || btn.contains(t);
+      if (!inside) setOpen(false);
+    });
+  })
+
+  const nav = document.querySelector(".mnav");
+
+const onScroll = () => {
+  const scrolled = window.scrollY > 10;
+  nav?.classList.toggle("is-scrolled", scrolled);
+};
+
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+</script>
+</body>
+</html>
