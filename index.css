@@ -110,6 +110,9 @@ body {
   padding: 8px 14px;
   border-radius: 10px;
 }
+.mnav__cta.is-active {
+  color: white !important;
+}
 .mnav__cta:hover {
   color: white !important;
 }
@@ -146,6 +149,15 @@ body {
   .mnav__panel a { padding: 12px 10px; }
 }
 
+.mnav__panel a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.mnav__panel a.is-active {
+  background: rgba(255, 255, 255, 0.12);
+}
 
 a, .btn-primary, .btn-ghost, .card, .fact-card {
   transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;

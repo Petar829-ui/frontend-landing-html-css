@@ -47,8 +47,8 @@ I build modern landing pages with clean HTML, CSS and a strong focus on responsi
 </p>
 
 <div class="hero__actions">
-<a class="btn-primary" href="/inquiry">Get Started</a>
-<a class="btn-ghost" href="/about">Learn More</a>
+<a class="btn-primary" href="/inquiry.html">Start a Project</a>
+<a class="btn-ghost" href="/services.html">View Services</a>
 </div>
 </div>
 
@@ -108,42 +108,57 @@ decoding="async"
     const btn = document.getElementById("mnavBtn");
     const panel = document.getElementById("mnavPanel");
 
-    if (!btn || !panel) return;
-
     const setOpen = (open) => {
+      if (!panel || !btn) return;
       panel.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", String(open));
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.classList.toggle("nav-open", open);
     };
 
-    btn.addEventListener("click", () => {
-      setOpen(!panel.classList.contains("is-open"));
+    if (btn && panel) {
+      btn.addEventListener("click", () => {
+        setOpen(!panel.classList.contains("is-open"));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!panel.classList.contains("is-open")) return;
+        const t = e.target;
+        const inside = panel.contains(t) || btn.contains(t);
+        if (!inside) setOpen(false);
+      });
+    }
+
+    const nav = document.querySelector(".mnav");
+    const onScroll = () => {
+      const scrolled = window.scrollY > 10;
+      nav?.classList.toggle("is-scrolled", scrolled);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const navLinks = document.querySelectorAll(".mnav__panel a");
+    const currentPath = window.location.pathname;
+
+    navLinks.forEach((link) => {
+      const linkPath = new URL(link.href).pathname;
+
+      const isHome = linkPath === "/index.html" && (currentPath === "/" || currentPath === "/index.html");
+      const isExact = linkPath === currentPath;
+
+      if (isHome || isExact) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!panel.classList.contains("is-open")) return;
-      const t = e.target;
-      const inside = panel.contains(t) || btn.contains(t);
-      if (!inside) setOpen(false);
-    });
-  })
-
-  const nav = document.querySelector(".mnav");
-
-const onScroll = () => {
-  const scrolled = window.scrollY > 10;
-  nav?.classList.toggle("is-scrolled", scrolled);
-};
-
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
-
+  });
 </script>
+
+
 
 </body>
 
